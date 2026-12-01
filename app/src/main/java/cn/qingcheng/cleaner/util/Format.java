@@ -35,4 +35,26 @@ public final class Format {
         }
         return new SimpleDateFormat("yyyy-MM-dd", Locale.CHINA).format(new Date(millis));
     }
+
+    /** Human phrasing for "when did this happen": 今天 / 昨天 / 3 天前 / 11月8日. */
+    public static String shortDate(long millis) {
+        if (millis <= 0) {
+            return "不久前";
+        }
+        long now = System.currentTimeMillis();
+        long days = (now - millis) / 86400000L;
+        if (days <= 0) {
+            return "今天";
+        }
+        if (days == 1) {
+            return "昨天";
+        }
+        if (days < 7) {
+            return days + " 天前";
+        }
+        String pattern = new SimpleDateFormat("yyyy", Locale.CHINA).format(new Date(millis))
+                .equals(new SimpleDateFormat("yyyy", Locale.CHINA).format(new Date(now)))
+                ? "M月d日" : "yyyy年M月d日";
+        return new SimpleDateFormat(pattern, Locale.CHINA).format(new Date(millis));
+    }
 }

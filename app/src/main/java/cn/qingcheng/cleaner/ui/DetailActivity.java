@@ -10,6 +10,7 @@ import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -57,49 +58,65 @@ public final class DetailActivity extends Activity {
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(Ui.PAPER);
-        root.setPadding(Ui.dp(this, 18), Ui.dp(this, 8), Ui.dp(this, 18), Ui.dp(this, 12));
+        root.setPadding(Ui.dp(this, 16), Ui.dp(this, 6), Ui.dp(this, 16), Ui.dp(this, 10));
         Ui.setupWindow(this, root);
 
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
+
         Button back = Ui.button(this, "‹", false);
-        back.setTextSize(30);
+        back.setTextSize(26);
         back.setContentDescription("返回");
-        back.setPadding(0, 0, 0, Ui.dp(this, 3));
+        back.setTextColor(Ui.TEXT);
+        back.setBackground(Ui.round(this, Ui.PALE_MINT, 20));
+        back.setPadding(0, 0, 0, Ui.dp(this, 4));
+        back.setMinHeight(Ui.dp(this, 40));
+        back.setMinimumHeight(Ui.dp(this, 40));
         back.setOnClickListener(view -> finish());
-        header.addView(back, new LinearLayout.LayoutParams(Ui.dp(this, 48), Ui.dp(this, 48)));
+        header.addView(back, new LinearLayout.LayoutParams(Ui.dp(this, 40), Ui.dp(this, 40)));
+
         LinearLayout titles = new LinearLayout(this);
         titles.setOrientation(LinearLayout.VERTICAL);
-        titles.setPadding(Ui.dp(this, 10), 0, 0, 0);
-        titles.addView(Ui.text(this, type.getTitle(), 23, Ui.TEXT, true));
-        titles.addView(Ui.text(this, items.size() + " 项 · " + Format.bytes(result.sizeOf(items)),
-                12, Ui.MUTED, false));
+        titles.setPadding(Ui.dp(this, 11), 0, 0, 0);
+
+        LinearLayout titleRow = new LinearLayout(this);
+        titleRow.setGravity(Gravity.CENTER_VERTICAL);
+        ImageView icon = new ImageView(this);
+        icon.setImageResource(type.getIconRes());
+        icon.setColorFilter(type.isSelectedByDefault() ? Ui.FOREST : Ui.AMBER);
+        titleRow.addView(icon, new LinearLayout.LayoutParams(Ui.dp(this, 18), Ui.dp(this, 18)));
+        TextView title = Ui.text(this, type.getTitle(), 21, Ui.TEXT, true);
+        titleRow.addView(title, Ui.margins(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(this, 7), 0, 0, 0));
+        titles.addView(titleRow);
+        titles.addView(Ui.text(this,
+                items.size() + " 项，共 " + Format.bytes(result.sizeOf(items)),
+                10.5f, Ui.MUTED, false), Ui.margins(ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 0, Ui.dp(this, 1), 0, 0));
         header.addView(titles, new LinearLayout.LayoutParams(0,
                 ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         root.addView(header);
 
-        TextView note = Ui.text(this, type == JunkType.DUPLICATE
-                        ? "相同大小后再校验 SHA-256；每组保留一份未列入。所有项目均需手动勾选。"
-                        : type.getDescription() + "。点击任意一行可切换选择。",
-                12, type.isSelectedByDefault() ? Ui.FOREST : Ui.AMBER, false);
-        note.setPadding(Ui.dp(this, 14), Ui.dp(this, 12), Ui.dp(this, 14), Ui.dp(this, 12));
+        TextView note = Ui.text(this, type.getPageHint(), 11.5f,
+                type.isSelectedByDefault() ? Ui.FOREST_SOFT : Ui.AMBER, false);
+        note.setPadding(Ui.dp(this, 12), Ui.dp(this, 9), Ui.dp(this, 12), Ui.dp(this, 9));
         note.setBackground(Ui.round(this,
-                type.isSelectedByDefault() ? Ui.PALE_MINT : 0xFFF7EDDA, 14));
+                type.isSelectedByDefault() ? Ui.PALE_MINT : Ui.PALE_AMBER, 12));
         root.addView(note, Ui.margins(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT, 0, Ui.dp(this, 12), 0, Ui.dp(this, 10)));
+                ViewGroup.LayoutParams.WRAP_CONTENT, 0, Ui.dp(this, 11), 0, Ui.dp(this, 4)));
 
         LinearLayout tools = new LinearLayout(this);
         tools.setGravity(Gravity.CENTER_VERTICAL);
-        Button all = Ui.button(this, "全选", false);
-        all.setTextSize(13);
+        tools.setPadding(Ui.dp(this, 4), Ui.dp(this, 4), Ui.dp(this, 4), Ui.dp(this, 2));
+        TextView all = Ui.text(this, "全选", 12, Ui.FOREST_SOFT, true);
+        all.setPadding(0, Ui.dp(this, 8), Ui.dp(this, 18), Ui.dp(this, 8));
         all.setOnClickListener(view -> selectAll(true));
-        tools.addView(all, new LinearLayout.LayoutParams(0, Ui.dp(this, 42), 1));
-        View gap = new View(this);
-        tools.addView(gap, new LinearLayout.LayoutParams(Ui.dp(this, 10), 1));
-        Button none = Ui.button(this, "清空选择", false);
-        none.setTextSize(13);
+        tools.addView(all);
+        TextView none = Ui.text(this, "都不选", 12, Ui.MUTED, false);
+        none.setPadding(0, Ui.dp(this, 8), 0, Ui.dp(this, 8));
         none.setOnClickListener(view -> selectAll(false));
-        tools.addView(none, new LinearLayout.LayoutParams(0, Ui.dp(this, 42), 1));
+        tools.addView(none);
+        tools.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
         root.addView(tools);
 
         adapter = new ItemAdapter();
@@ -110,7 +127,7 @@ public final class DetailActivity extends Activity {
         list.setCacheColorHint(Color.TRANSPARENT);
         list.setSelector(android.R.color.transparent);
         list.setClipToPadding(false);
-        list.setPadding(0, Ui.dp(this, 6), 0, Ui.dp(this, 6));
+        list.setPadding(0, Ui.dp(this, 4), 0, Ui.dp(this, 4));
         list.setOnItemClickListener((parent, view, position, id) -> {
             CleanItem item = items.get(position);
             item.setSelected(!item.isSelected());
@@ -120,13 +137,16 @@ public final class DetailActivity extends Activity {
         root.addView(list, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
 
-        selectionSummary = Ui.text(this, "", 12, Ui.MUTED, false);
+        selectionSummary = Ui.text(this, "", 10.5f, Ui.MUTED, false);
         selectionSummary.setGravity(Gravity.CENTER);
-        root.addView(selectionSummary);
-        Button done = Ui.button(this, "完成", true);
+        root.addView(selectionSummary, Ui.margins(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT, 0, Ui.dp(this, 6), 0, Ui.dp(this, 6)));
+
+        Button done = Ui.button(this, "好了", true);
+        done.setBackground(Ui.round(this, Ui.FOREST, 16));
         done.setOnClickListener(view -> finish());
-        root.addView(done, Ui.margins(ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, 52),
-                0, Ui.dp(this, 8), 0, 0));
+        root.addView(done, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(this, 50)));
         setContentView(root);
         updateSummary();
     }
@@ -181,12 +201,12 @@ public final class DetailActivity extends Activity {
             Holder holder;
             if (convertView == null) {
                 LinearLayout wrapper = new LinearLayout(DetailActivity.this);
-                wrapper.setPadding(0, Ui.dp(DetailActivity.this, 4), 0, Ui.dp(DetailActivity.this, 4));
+                wrapper.setPadding(0, 0, 0, Ui.dp(DetailActivity.this, 7));
                 LinearLayout row = new LinearLayout(DetailActivity.this);
                 row.setGravity(Gravity.CENTER_VERTICAL);
-                row.setPadding(Ui.dp(DetailActivity.this, 10), Ui.dp(DetailActivity.this, 12),
-                        Ui.dp(DetailActivity.this, 14), Ui.dp(DetailActivity.this, 12));
-                row.setBackground(Ui.round(DetailActivity.this, Ui.WHITE, 15));
+                row.setPadding(Ui.dp(DetailActivity.this, 8), Ui.dp(DetailActivity.this, 11),
+                        Ui.dp(DetailActivity.this, 13), Ui.dp(DetailActivity.this, 11));
+                row.setBackground(Ui.round(DetailActivity.this, Ui.WHITE, 16));
                 wrapper.addView(row, new LinearLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
@@ -194,26 +214,27 @@ public final class DetailActivity extends Activity {
                 holder.check = new CheckBox(DetailActivity.this);
                 holder.check.setButtonTintList(Ui.checkboxTint());
                 row.addView(holder.check, new LinearLayout.LayoutParams(
-                        Ui.dp(DetailActivity.this, 42), Ui.dp(DetailActivity.this, 48)));
+                        Ui.dp(DetailActivity.this, 38), Ui.dp(DetailActivity.this, 42)));
 
                 LinearLayout labels = new LinearLayout(DetailActivity.this);
                 labels.setOrientation(LinearLayout.VERTICAL);
-                labels.setPadding(Ui.dp(DetailActivity.this, 5), 0, Ui.dp(DetailActivity.this, 8), 0);
-                holder.name = Ui.text(DetailActivity.this, "", 14, Ui.TEXT, true);
+                labels.setPadding(Ui.dp(DetailActivity.this, 4), 0, Ui.dp(DetailActivity.this, 8), 0);
+                holder.name = Ui.text(DetailActivity.this, "", 13.5f, Ui.TEXT, true);
                 holder.name.setSingleLine(true);
                 holder.name.setEllipsize(TextUtils.TruncateAt.MIDDLE);
                 labels.addView(holder.name);
-                holder.path = Ui.text(DetailActivity.this, "", 11, Ui.MUTED, false);
+                holder.path = Ui.text(DetailActivity.this, "", 10.5f, Ui.FAINT, false);
                 holder.path.setSingleLine(true);
                 holder.path.setEllipsize(TextUtils.TruncateAt.MIDDLE);
-                labels.addView(holder.path);
+                labels.addView(holder.path, Ui.margins(ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT, 0, Ui.dp(DetailActivity.this, 1), 0, 0));
                 row.addView(labels, new LinearLayout.LayoutParams(0,
                         ViewGroup.LayoutParams.WRAP_CONTENT, 1));
 
                 holder.meta = Ui.text(DetailActivity.this, "", 11, Ui.MUTED, false);
                 holder.meta.setGravity(Gravity.END);
                 row.addView(holder.meta, new LinearLayout.LayoutParams(
-                        Ui.dp(DetailActivity.this, 78), ViewGroup.LayoutParams.WRAP_CONTENT));
+                        Ui.dp(DetailActivity.this, 74), ViewGroup.LayoutParams.WRAP_CONTENT));
                 wrapper.setTag(holder);
                 convertView = wrapper;
             } else {

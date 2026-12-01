@@ -97,6 +97,22 @@ public final class ScanResult {
         return selectedItems().size();
     }
 
+    /** Selected items that are easy to regret: big files, installers and duplicate copies. */
+    public synchronized int selectedRiskyCount() {
+        int count = 0;
+        for (CleanItem item : uniqueItems.values()) {
+            if (!item.isSelected()) {
+                continue;
+            }
+            if (categories.get(JunkType.LARGE).contains(item)
+                    || categories.get(JunkType.APK).contains(item)
+                    || categories.get(JunkType.DUPLICATE).contains(item)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
     public synchronized void removePaths(Collection<String> paths) {
         for (String path : paths) {
             CleanItem removed = uniqueItems.remove(path);

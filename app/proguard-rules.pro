@@ -1,0 +1,3 @@
+-keep class cn.qingcheng.cleaner.ui.MainActivity { *; }
+-keep class cn.qingcheng.cleaner.ui.DetailActivity { *; }
+-dontwarn android.**

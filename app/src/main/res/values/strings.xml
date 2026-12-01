@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">轻澄</string>
+    <string name="selection_summary">本类已选 %1$d 项 · %2$s</string>
+    <string name="file_meta">%1$s\n%2$s</string>
+    <string name="empty_dir_meta">空目录\n%1$s</string>
+    <string name="scan_progress">已检查 %1$s 个文件 · 正在识别重复内容</string>
+</resources>

@@ -1,0 +1,45 @@
+apply plugin: "com.android.application"
+
+android {
+    namespace "cn.qingcheng.cleaner"
+    compileSdk 35
+    buildToolsVersion "35.0.0"
+
+    defaultConfig {
+        applicationId "cn.qingcheng.cleaner"
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+        multiDexEnabled false
+        testInstrumentationRunner "cn.qingcheng.cleaner.ui.SmokeInstrumentation"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+            // Personal sideload build: signed with the local development certificate.
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildFeatures {
+        buildConfig false
+    }
+
+    lint {
+        abortOnError true
+        checkReleaseBuilds true
+    }
+}
+
+dependencies {
+    testImplementation "junit:junit:4.13.2"
+}

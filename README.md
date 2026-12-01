@@ -54,7 +54,7 @@
 
 ## 安装
 
-1. 到 [Releases](https://github.com/jjworkgaosan/qingcheng-android-cleaner/releases) 下载 `qingcheng-1.0.0.apk`。
+1. 下载 [`qingcheng-1.0.0.apk`](https://github.com/jjworkgaosan/qingcheng-android-cleaner/raw/main/docs/qingcheng-1.0.0.apk)（37 KB），或者到 [Releases](https://github.com/jjworkgaosan/qingcheng-android-cleaner/releases) 页面。
 2. 允许「安装未知来源应用」，装上就行。要求 Android 8.0 以上。
 3. 第一次打开会让你开「所有文件访问」。这是安卓对清理类应用的硬性要求，不开就扫不出东西。
 
@@ -102,7 +102,7 @@ QingCheng is a 37 KB storage cleaner for Android. It scans shared storage for te
 
 No internet permission, no ads, no analytics, no root. It explicitly skips `Android/data` and `Android/obb`, because Android does not allow a normal app to clean other apps' private storage — and pretending otherwise is how most "deep clean" apps lie to you.
 
-Requires Android 8.0+. Install from [Releases](https://github.com/jjworkgaosan/qingcheng-android-cleaner/releases).
+Requires Android 8.0+. Download the [APK](https://github.com/jjworkgaosan/qingcheng-android-cleaner/raw/main/docs/qingcheng-1.0.0.apk) or check [Releases](https://github.com/jjworkgaosan/qingcheng-android-cleaner/releases).
 
 ## License
 
